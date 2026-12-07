@@ -10,12 +10,15 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('attachments', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('attachments', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('project_id')->constrained()->cascadeOnDelete();
+        $table->string('original_name');
+        $table->string('file_path');
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

@@ -10,12 +10,14 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('tags', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('tags', function (Blueprint $table) {
+        $table->id();
+        $table->string('name')->unique();
+        $table->string('color')->default('#3b82f6');
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

@@ -10,12 +10,15 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('project_tag', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('project_tag', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('project_id')->constrained()->cascadeOnDelete();
+        $table->foreignId('tag_id')->constrained()->cascadeOnDelete();
+        $table->string('assigned_note')->nullable(); // Campo extra en pivote (+20 pts)
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

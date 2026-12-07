@@ -16,9 +16,13 @@ class ProjectFactory extends Factory
      * @return array<string, mixed>
      */
     public function definition(): array
-    {
-        return [
-            //
-        ];
-    }
+{
+    return [
+        'user_id' => \App\Models\User::factory(),
+        'title' => fake()->sentence(3),
+        'description' => fake()->paragraph(),
+        'status' => fake()->randomElement(['pendiente', 'en_progreso', 'completado']),
+        'due_date' => fake()->dateTimeBetween('now', '+2 months')->format('Y-m-d'),
+    ];
+}
 }
