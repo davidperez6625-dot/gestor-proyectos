@@ -4,9 +4,11 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect()->route('projects.index');
-});
+Route::get('/', fn () => redirect()->route('projects.index'));
+
+Route::get('/dashboard', fn () => redirect()->route('projects.index'))
+    ->middleware(['auth'])
+    ->name('dashboard');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', fn () => redirect()->route('projects.index'))->name('dashboard');
